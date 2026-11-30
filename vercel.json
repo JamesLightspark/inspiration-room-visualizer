@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/catalog.ts": { "includeFiles": "data/**" },
+    "api/analyze.ts": { "includeFiles": "data/**", "maxDuration": 60 },
+    "api/render.ts": { "includeFiles": "data/**", "maxDuration": 120, "memory": 1024 }
+  }
+}

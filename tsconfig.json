@@ -15,5 +15,5 @@
     "allowImportingTsExtensions": false,
     "types": ["node"]
   },
-  "include": ["src", "server", "scripts", "vite.config.ts"]
+  "include": ["src", "server", "api", "scripts", "vite.config.ts"]
 }

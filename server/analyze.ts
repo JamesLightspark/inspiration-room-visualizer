@@ -1,7 +1,7 @@
 import Anthropic from '@anthropic-ai/sdk';
-import type { Request, Response } from 'express';
 import type { Analysis } from '../src/types';
-import { catalogForPrompt, getCatalog, parseDataUrl } from './catalog';
+import { catalogForPrompt, getCatalog, parseDataUrl } from './catalog.js';
+import { allow, type Req, type Res } from './http.js';
 
 const SYSTEM = `You are the in-store interior design agent for INspiration Furniture, a Vancouver showroom of contemporary European furniture.
 A homeowner has uploaded a photo of one of their rooms. Study it like a designer: room type, architectural style, existing finishes and colour palette, light, scale, and where furniture could realistically go.
@@ -21,7 +21,8 @@ Return ONLY a JSON object, no prose, matching:
   ]                              // 2–6 items, ids must come from the catalog, ordered back-to-front
 }`;
 
-export async function analyze(req: Request, res: Response) {
+export async function analyze(req: Req, res: Res) {
+  if (!allow(req, res, 'POST')) return;
   if (!process.env.ANTHROPIC_API_KEY) {
     return res.status(501).json({ error: 'ANTHROPIC_API_KEY is not set on the server.' });
   }

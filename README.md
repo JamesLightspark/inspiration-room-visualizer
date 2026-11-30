@@ -28,7 +28,22 @@ Production (single Node process serving API + built site):
 npm run build && npm start   # http://localhost:8787
 ```
 
-Deploys as-is to Render, Railway, Fly.io or any Node host. Set the env vars there.
+## Deploy to Vercel + custom domain
+
+The repo is Vercel-ready: Vite builds the site to `dist/`, and each endpoint in `/api` runs as a serverless function (`vercel.json` sets timeouts and bundles `data/`).
+
+1. **vercel.com/new** → Import `JamesLightspark/inspiration-room-visualizer`. Framework preset auto-detects **Vite**; leave build settings as they are.
+2. **Environment Variables** (before the first deploy): `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`; optionally `ANTHROPIC_MODEL`, `GEMINI_IMAGE_MODEL`.
+3. **Deploy**. You get a `*.vercel.app` URL.
+4. **Settings → Domains → Add** your domain, e.g. `rooms.example.com`.
+5. At your DNS provider:
+   - Subdomain → `CNAME` record, name `rooms`, value = the target Vercel shows (e.g. `cname.vercel-dns.com`).
+   - Apex domain (`example.com`) → `A` record `76.76.21.21` (CNAMEs aren't allowed on an apex).
+6. Vercel issues the SSL certificate automatically once DNS resolves (usually minutes).
+
+Every push to `main` redeploys. Vercel limits request and response bodies to 4.5 MB; the app downsizes photos before sending them to stay under that.
+
+Also runs as one Node process anywhere else (Render, Railway, Fly.io): `npm run build && npm start`.
 
 Without keys the placement tool works fully; the agent and render buttons show what to configure.
 

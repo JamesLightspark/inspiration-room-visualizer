@@ -1,13 +1,14 @@
 import { GoogleGenAI } from '@google/genai';
-import type { Request, Response } from 'express';
-import { getProducts, parseDataUrl } from './catalog';
+import { getProducts, parseDataUrl } from './catalog.js';
+import { allow, type Req, type Res } from './http.js';
 
 /**
  * Photoreal render: give an image model (1) the untouched room photo, (2) the homeowner's rough
  * layout (catalog cut-outs pasted on the photo) and (3) the clean product shots, and ask it to
  * redraw the room with those exact pieces in those positions with correct perspective, light and shadow.
  */
-export async function render(req: Request, res: Response) {
+export async function render(req: Req, res: Res) {
+  if (!allow(req, res, 'POST')) return;
   if (!process.env.GEMINI_API_KEY) {
     return res.status(501).json({ error: 'GEMINI_API_KEY is not set on the server.' });
   }
